@@ -18,5 +18,5 @@ app.use('/posts', postsRouter);
 // Start the server
 
 app.listen(port, () => {
-  console.log(`Server in ascolto su porta ${port}`);
+  console.log(`Server started on http://localhost:${port}`);
 });
