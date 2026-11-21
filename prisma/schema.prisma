@@ -7,3 +7,14 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+// MODELS
+
+model Post {
+  id Int @id @default(autoincrement()) 
+  title String @unique
+  content String @db.Text
+  isPublic Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt 
+}
