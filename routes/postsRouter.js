@@ -21,23 +21,21 @@ router.get("/:id", (req, res) => {
   res.send(`Detaglio del post con ID: ${id}`);
 });
 // STORE - Creazione di un nuevo elemnto (Create)
-router.get("/", (req, res) => {
+router.post("/", (req, res) => {
   const body = req.body;
   console.log(body);
   res.send("Creazione di un nuovo post");
 });
 // UPDATE - Aggiornamento di una risorsa (Update)
-router.get("/:id", (req, res) => {
+router.patch("/:id", (req, res) => {
   const id = Number(req.params.id);
   res.send(`Aggiornamento del post con ID: ${id}`);
 });
 // DESTROY - Eliminazione definitiva di una risorsa (Delete)
-router.get("/", (req, res) => {
-  res.send("Lista di tutti i post");
+router.delete("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  res.send(`Elimininazione del post con id ${id}`);
 });
-// DESTROY - Eliminazione logica di una risorsa (Soft Delete)
-router.get("/", (req, res) => {
-  res.send("Lista di tutti i post");
-});
+
 
 export default router;
