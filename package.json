@@ -1,0 +1,17 @@
+{
+  "name": "bool-blog Class51",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "watch": "node --watch --env-files=.env ./app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@12.21.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
