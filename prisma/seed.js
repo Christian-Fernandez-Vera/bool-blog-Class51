@@ -1,14 +1,23 @@
 // Import client di prima
 
+import { faker } from "@faker-js/faker";
 import prisma from "../libs/prismaClient.js";
 
 async function main() {
   console.log("Seeder started");
   // Clear previous data
 
+  // Creazione di categorie (5) univoche
+  // const categoriesNames = faker.commerce.department
+  const categoriesNames = faker.helpers.uniqueArray(
+    faker.commerce.department,
+    5,
+  );
 
-  // Creazione di categorie
-
+  console.log(categoriesNames);
+  // Creazione di un array vuoto
+  // loop while (cond length)
+  
 
   // Creazione di posts 
 
