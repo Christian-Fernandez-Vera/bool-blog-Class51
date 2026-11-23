@@ -11,18 +11,18 @@ async function main() {
   // const categoriesNames = faker.commerce.department
   const categoriesNames = faker.helpers
     .uniqueArray(faker.commerce.department, 5)
-    .map(name => ({
+    .map((name) => ({
       name,
     }));
 
-  console.log(categoriesNames);
+  // console.log(categoriesNames);
 
   await prisma.category.createMany({
     data: categoriesNames,
   });
 
-  // Creazione di un array vuoto
-  // loop while (cond length)
+  const categories = await prisma.category.findMany();
+  console.log(categories);
 
   // Creazione di posts
 }
