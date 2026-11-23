@@ -16,6 +16,10 @@ model Post {
   isPublic  Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  // Relazione
+  category Category @relation(fields: [categoryId], references: [id])
+  categoryId Int // FK
 }
 
 // Post e Category con rel 1-N
@@ -25,4 +29,6 @@ model Category {
   name      String   @unique @db.VarChar(50)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  posts Post[]
 }
