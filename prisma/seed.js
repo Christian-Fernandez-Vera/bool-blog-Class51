@@ -3,7 +3,16 @@
 import prisma from "../libs/prismaClient.js";
 
 async function main() {
-  console.log("Logica seeder");
+  console.log("Seeder started");
+  // Clear previous data
+
+
+  // Creazione di categorie
+
+
+  // Creazione di posts 
+
+
 }
 
 main()
