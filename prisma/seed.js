@@ -6,6 +6,7 @@ import prisma from "../libs/prismaClient.js";
 async function main() {
   console.log("Seeder started");
   // Clear previous data
+  await prisma.category.deleteMany();
 
   // Creazione di categorie (5) univoche
   // const categoriesNames = faker.commerce.department
@@ -25,6 +26,16 @@ async function main() {
   console.log(categories);
 
   // Creazione di posts
+  const post = [];
+  for (let index = 0; index < 10; index++) {
+    post.push({
+      title: faker.lorem.sentence({ min: 3, max: 10 }),
+      content: faker.lorem.paragraph({ min: 1, max: 8 }),
+      isPublic: faker.datatype.boolean(),
+      caegoryId: faker.helpers.arrayElement(categories)
+    });
+  }
+
 }
 
 main()
