@@ -47,6 +47,13 @@ router.get("/:id", async (req, res) => {
     },
   });
 
+  //Validazione esistenza post
+  if (!post) {
+    return res.status(404).json({
+      error: "Post not found",
+    });
+  }
+
   res.json(post);
 });
 // STORE - Creazione di un nuevo elemnto (Create)
