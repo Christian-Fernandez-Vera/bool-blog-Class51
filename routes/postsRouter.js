@@ -13,6 +13,8 @@ const router = express.Router();
 
 // INDEX - lista dei posts (read)
 router.get("/", (req, res) => {
+  console.log(lorem);
+
   res.send("Lista di tutti i post");
 });
 // SHOW - Dettaglio di una specifica ricorsa (Read)
@@ -36,6 +38,5 @@ router.delete("/:id", (req, res) => {
   const id = Number(req.params.id);
   res.send(`Elimininazione del post con id ${id}`);
 });
-
 
 export default router;
