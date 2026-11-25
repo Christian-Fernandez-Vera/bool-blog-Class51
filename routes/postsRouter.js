@@ -1,5 +1,5 @@
 import express from "express";
-import prisma from '../libs/prismaClient.js'
+import prisma from "../libs/prismaClient.js";
 
 //inizializzo il router
 const router = express.Router();
@@ -18,11 +18,11 @@ router.get("/", async (req, res) => {
   // console.log(lorem);
   // SELECT * from post where list
   const posts = await prisma.post.findMany({
-  select: {
-    id: true,
-    title: true,
-    isPublic: true,
-  },
+    select: {
+      id: true,
+      title: true,
+      isPublic: true,
+    },
     where: {
       isPublic: true,
     },
@@ -31,9 +31,23 @@ router.get("/", async (req, res) => {
   res.json(posts);
 });
 // SHOW - Dettaglio di una specifica ricorsa (Read)
-router.get("/:id", (req, res) => {
+router.get("/:id", async (req, res) => {
   const id = Number(req.params.id);
-  res.send(`Detaglio del post con ID: ${id}`);
+  // Validazione formato numerico intero
+  if (!Number.isInteger(id)) {
+    // NaN, '', 1.5
+    return res.status(400).json({
+      error: "Invalid post id",
+    });
+  }
+
+  const post = await prisma.post.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  res.json(post);
 });
 // STORE - Creazione di un nuevo elemnto (Create)
 router.post("/", (req, res) => {
