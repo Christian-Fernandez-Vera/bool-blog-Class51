@@ -24,7 +24,7 @@ async function main() {
   });
 
   const categories = await prisma.category.findMany();
-  console.log(categories);
+  // console.log(categories);
 
   // Creazione di posts
   const posts = [];
