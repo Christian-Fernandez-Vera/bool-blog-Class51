@@ -52,6 +52,12 @@ router.get("/:id", async (req, res) => {
     where: {
       id,
     },
+    include: {
+      category: true,
+    },
+    omit: {
+      categoryId: true,
+    },
   });
 
   //Validazione esistenza post
