@@ -5,6 +5,12 @@ import prisma from "../libs/prismaClient.js";
 const router = express.Router();
 // BASE path / posts
 
+// Utilities
+const sendError = (res, status, message) =>
+  res.status(status).json({
+    error: message,
+  });
+
 /**
  * C create
  * R read
@@ -36,9 +42,10 @@ router.get("/:id", async (req, res) => {
   // Validazione formato numerico intero
   if (!Number.isInteger(id)) {
     // NaN, '', 1.5
-    return res.status(400).json({
-      error: "Invalid post id",
-    });
+    // return res.status(400).json({
+    //   error: "Invalid post id",
+    // });
+    return sendError(res, 400, 'Invalid post id');
   }
 
   const post = await prisma.post.findUnique({
@@ -49,9 +56,10 @@ router.get("/:id", async (req, res) => {
 
   //Validazione esistenza post
   if (!post) {
-    return res.status(404).json({
-      error: "Post not found",
-    });
+    // return res.status(404).json({
+    //   error: "Post not found",
+    // });
+    return sendError(res, 404, 'Post not found');
   }
 
   res.json(post);
