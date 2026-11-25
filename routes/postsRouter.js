@@ -1,4 +1,5 @@
 import express from "express";
+import prisma from '../libs/prismaClient.js'
 
 //inizializzo il router
 const router = express.Router();
@@ -12,10 +13,20 @@ const router = express.Router();
  */
 
 // INDEX - lista dei posts (read)
-router.get("/", (req, res) => {
-  console.log(lorem);
-
-  res.send("Lista di tutti i post");
+router.get("/", async (req, res) => {
+  // console.log(lorem);
+  // SELECT * from post
+  const posts = await prisma.post.findMany({
+  select: {
+    id: true,
+    title: true,
+    isPublic: true,
+  },
+    where: {
+      isPublic: true,
+    },
+  });
+  res.json(posts);
 });
 // SHOW - Dettaglio di una specifica ricorsa (Read)
 router.get("/:id", (req, res) => {

@@ -15,8 +15,6 @@ app.get("/", (req, res) => {
   res.send("Our Blog API Homepage");
 });
 
-
-
 // Routes
 app.use("/posts", postsRouter);
 
