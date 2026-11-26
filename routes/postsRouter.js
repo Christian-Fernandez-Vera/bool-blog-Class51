@@ -79,7 +79,16 @@ router.post("/", async (req, res) => {
   //Validazione campi obbligatori
   if (!isStringValid(title) || !isStringValid(content)) {
     return sendError(res, 400, "Campi obbligatori mancanti");
+  }
 
+  //Validazione id categoria
+  const category = await prisma.category.findUnique({
+    where: {
+      id: categoryId,
+    },
+  });
+  if (!category) {
+    return sendError(res, 400, "Category is not valid ");
   }
 
   const newPost = await prisma.post.create({
