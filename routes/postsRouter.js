@@ -45,7 +45,7 @@ router.get("/:id", async (req, res) => {
     // return res.status(400).json({
     //   error: "Invalid post id",
     // });
-    return sendError(res, 400, 'Invalid post id');
+    return sendError(res, 400, "Invalid post id");
   }
 
   const post = await prisma.post.findUnique({
@@ -65,16 +65,26 @@ router.get("/:id", async (req, res) => {
     // return res.status(404).json({
     //   error: "Post not found",
     // });
-    return sendError(res, 404, 'Post not found');
+    return sendError(res, 404, "Post not found");
   }
 
   res.json(post);
 });
 // STORE - Creazione di un nuevo elemnto (Create)
-router.post("/", (req, res) => {
-  const body = req.body;
-  console.log(body);
-  res.send("Creazione di un nuovo post");
+router.post("/", async (req, res) => {
+  const { title, content, isPublic, categoryId } = req.body;
+  // console.log(body);
+
+  const newPost = await prisma.post.create({
+    data: {
+      title,
+      content,
+      isPublic,
+      categoryId,
+    },
+  });
+
+  res.status(201).json(newPost);
 });
 // UPDATE - Aggiornamento di una risorsa (Update)
 router.patch("/:id", (req, res) => {
