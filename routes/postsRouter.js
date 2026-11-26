@@ -11,7 +11,8 @@ const sendError = (res, status, message) =>
     error: message,
   });
 
-  const isStringValid = (value) => typeof value === 'string' && value.trim() !== ''
+const isStringValid = (value) =>
+  typeof value === "string" && value.trim() !== "";
 /**
  * C create
  * R read
@@ -108,9 +109,29 @@ router.patch("/:id", (req, res) => {
   res.send(`Aggiornamento del post con ID: ${id}`);
 });
 // DESTROY - Eliminazione definitiva di una risorsa (Delete)
-router.delete("/:id", (req, res) => {
+router.delete("/:id", async (req, res) => {
   const id = Number(req.params.id);
-  res.send(`Elimininazione del post con id ${id}`);
+
+  //Validazione
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Invalid post id");
+  }
+  const post = await prisma.post.findUnique({
+    where:{
+      id
+    }
+  })
+  if (!post) {
+    return sendError(res, 404, "Post not found")
+  }
+
+  await prisma.post.delete({
+    where:{
+      id,
+    }
+  })
+
+  res.sendStatus(204);
 });
 
 export default router;
