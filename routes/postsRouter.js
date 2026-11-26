@@ -11,6 +11,7 @@ const sendError = (res, status, message) =>
     error: message,
   });
 
+  const isStringValid = (value) => typeof value === 'string' && value.trim() !== ''
 /**
  * C create
  * R read
@@ -74,6 +75,12 @@ router.get("/:id", async (req, res) => {
 router.post("/", async (req, res) => {
   const { title, content, isPublic, categoryId } = req.body;
   // console.log(body);
+
+  //Validazione campi obbligatori
+  if (!isStringValid(title) || !isStringValid(content)) {
+    return sendError(res, 400, "Campi obbligatori mancanti");
+
+  }
 
   const newPost = await prisma.post.create({
     data: {
