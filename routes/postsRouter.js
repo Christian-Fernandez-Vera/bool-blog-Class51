@@ -104,9 +104,40 @@ router.post("/", async (req, res) => {
   res.status(201).json(newPost);
 });
 // UPDATE - Aggiornamento di una risorsa (Update)
-router.patch("/:id", (req, res) => {
+router.patch("/:id", async (req, res) => {
   const id = Number(req.params.id);
-  res.send(`Aggiornamento del post con ID: ${id}`);
+
+  // Validazione ID
+  const { title, content, isPublic, categoryId } = req.body;
+
+  //Validazione esistenza post
+
+  // Validazione di categoryID
+  
+  if (categoryId !== undefined) {
+    const category = await prisma.category.findUnique({
+      where: {
+        id: categoryId
+      },
+    });
+    if(!category) {
+      return sendError(res, 400, "Invalid category ID");
+    }
+  }
+
+  const updatedPost = await prisma.post.update({
+    where: {
+      id,
+    },
+    data: {
+      title,
+      content,
+      isPublic,
+      categoryId,
+    },
+  });
+
+  res.json(updatedPost);
 });
 // DESTROY - Eliminazione definitiva di una risorsa (Delete)
 router.delete("/:id", async (req, res) => {
@@ -117,19 +148,19 @@ router.delete("/:id", async (req, res) => {
     return sendError(res, 400, "Invalid post id");
   }
   const post = await prisma.post.findUnique({
-    where:{
-      id
-    }
-  })
+    where: {
+      id,
+    },
+  });
   if (!post) {
-    return sendError(res, 404, "Post not found")
+    return sendError(res, 404, "Post not found");
   }
 
   await prisma.post.delete({
-    where:{
+    where: {
       id,
-    }
-  })
+    },
+  });
 
   res.sendStatus(204);
 });
