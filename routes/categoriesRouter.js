@@ -10,11 +10,11 @@ router.get('/', async (req, res) => {
     const categories = await prisma.category.findMany({
       select: {
         id: true,
-        name: true
-      }
+        name: true,
+      },
     });
 
     res.json(categories);
-})
+});
 
 export default router;
