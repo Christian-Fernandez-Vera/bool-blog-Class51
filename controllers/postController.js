@@ -22,6 +22,9 @@ export async function index (req, res) {
       isPublic: true,
     },
     take: limit ? Number(limit) : undefined,
+    orderBy: {
+      id: 'desc'
+    }
   });
   res.json(posts);
 }
