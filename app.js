@@ -15,6 +15,9 @@ app.use(
     origin: "http://localhost:5173", // NO SLASH(/) FINALE
   }),
 );
+
+app.use(express.static('public')); //serve le immagini statiche
+
 app.use(express.json());
 
 // Routes
