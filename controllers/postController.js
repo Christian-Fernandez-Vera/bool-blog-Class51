@@ -9,8 +9,8 @@ const sendError = (res, status, message) =>
 const isStringValid = (value) =>
   typeof value === "string" && value.trim() !== "";
 
-export async function index (req, res) {
-    const limit = req.query.limit;
+export async function index(req, res) {
+  const limit = req.query.limit;
   // console.log(lorem);
   // SELECT * from post where list
   const posts = await prisma.post.findMany({
@@ -24,13 +24,13 @@ export async function index (req, res) {
     },
     take: limit ? Number(limit) : undefined,
     orderBy: {
-      id: 'desc'
-    }
+      id: "desc",
+    },
   });
   res.json(posts);
 }
-export async function show (req, res) {
-    const id = Number(req.params.id);
+export async function show(req, res) {
+  const id = Number(req.params.id);
   // Validazione formato numerico intero
   if (!Number.isInteger(id)) {
     // NaN, '', 1.5
@@ -62,11 +62,11 @@ export async function show (req, res) {
 
   res.json(post);
 }
-export async function store (req, res) {
-    const { title, content, isPublic, categoryId } = req.body;
+export async function store(req, res) {
+  const { title, content, isPublic, categoryId } = req.body;
   // console.log(body);
 
-  const image = req.file ? `uploads/${req.filename}` : null
+  const image = req.file ? `uploads/${req.file.filename}` : null;
 
   //Validazione campi obbligatori
   if (!isStringValid(title) || !isStringValid(content)) {
@@ -95,23 +95,26 @@ export async function store (req, res) {
 
   res.status(201).json(newPost);
 }
-export async function update (req, res) {
-    const id = Number(req.params.id);
+export async function update(req, res) {
+  const id = Number(req.params.id);
 
   // Validazione ID
   const { title, content, isPublic, categoryId } = req.body;
 
+  const image = req.file ? `{upload/${req.file.filename}}` : undefined
+
+
   //Validazione esistenza post
 
   // Validazione di categoryID
-  
+
   if (categoryId !== undefined) {
     const category = await prisma.category.findUnique({
       where: {
-        id: categoryId
+        id: Number(categoryId),
       },
     });
-    if(!category) {
+    if (!category) {
       return sendError(res, 400, "Invalid category ID");
     }
   }
@@ -124,14 +127,15 @@ export async function update (req, res) {
       title,
       content,
       isPublic,
-      categoryId,
+      categoryId: categoryId ? Number(categoryId): undefined ,
+      image,
     },
   });
 
   res.json(updatedPost);
 }
-export async function destroy (req, res) {
-    const id = Number(req.params.id);
+export async function destroy(req, res) {
+  const id = Number(req.params.id);
 
   //Validazione
   if (!Number.isInteger(id)) {
