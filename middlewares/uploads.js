@@ -2,14 +2,12 @@ import multer from "multer";
 
 // Setup dello storage per multer
 const storage = multer.diskStorage({
-  destination: './public/uploads',
+  destination: "./public/uploads",
   filename: (req, file, cb) => {
-    const uniqueName = `${Date.now()}-${file.originalname}`
+    const uniqueName = `${Date.now()}-${file.originalname}`;
     cb(null, uniqueName);
   },
 });
-
-
 
 // Definizione middleware upload
 
@@ -18,4 +16,3 @@ const upload = multer({
 });
 
 export default upload;
-

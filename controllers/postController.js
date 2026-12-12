@@ -3,6 +3,7 @@ import prisma from "../libs/prismaClient.js";
 const sendError = (res, status, message) =>
   res.status(status).json({
     error: message,
+    status,
   });
 
 const isStringValid = (value) =>
@@ -65,6 +66,8 @@ export async function store (req, res) {
     const { title, content, isPublic, categoryId } = req.body;
   // console.log(body);
 
+  const image = req.file ? `uploads/${req.filename}` : null
+
   //Validazione campi obbligatori
   if (!isStringValid(title) || !isStringValid(content)) {
     return sendError(res, 400, "Campi obbligatori mancanti");
@@ -73,7 +76,7 @@ export async function store (req, res) {
   //Validazione id categoria
   const category = await prisma.category.findUnique({
     where: {
-      id: categoryId,
+      id: Number(categoryId),
     },
   });
   if (!category) {
@@ -84,8 +87,9 @@ export async function store (req, res) {
     data: {
       title,
       content,
-      isPublic,
-      categoryId,
+      isPublic: isPublic === "true",
+      categoryId: Number(categoryId),
+      image,
     },
   });
 
