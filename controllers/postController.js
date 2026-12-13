@@ -126,7 +126,7 @@ export async function update(req, res) {
     data: {
       title,
       content,
-      isPublic,
+      isPublic: isPublic ? isPublic === "true" : undefined,
       categoryId: categoryId ? Number(categoryId): undefined ,
       image,
     },
