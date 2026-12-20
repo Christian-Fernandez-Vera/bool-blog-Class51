@@ -18,6 +18,7 @@ export async function index(req, res) {
       id: true,
       title: true,
       isPublic: true,
+      image: true,
     },
     where: {
       isPublic: true,
