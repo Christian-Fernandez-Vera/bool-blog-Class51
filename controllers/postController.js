@@ -1,4 +1,6 @@
 import prisma from "../libs/prismaClient.js";
+import fs from "fs/promises";
+import path from "path";
 
 const sendError = (res, status, message) =>
   res.status(status).json({
@@ -156,6 +158,12 @@ export async function destroy(req, res) {
       id,
     },
   });
+
+  // Rimozione della immagine allegata (image)
+  if (post.image) {
+    await fs.unlink(path.join(process.cwd(),'public',post.image))
+
+  }
 
   res.sendStatus(204);
 }
