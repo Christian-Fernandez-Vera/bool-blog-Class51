@@ -104,8 +104,7 @@ export async function update(req, res) {
   // Validazione ID
   const { title, content, isPublic, categoryId } = req.body;
 
-  const image = req.file ? `{upload/${req.file.filename}}` : undefined
-
+  const image = req.file ? `{upload/${req.file.filename}}` : undefined;
 
   //Validazione esistenza post
 
@@ -130,7 +129,7 @@ export async function update(req, res) {
       title,
       content,
       isPublic: isPublic ? isPublic === "true" : undefined,
-      categoryId: categoryId ? Number(categoryId): undefined ,
+      categoryId: categoryId ? Number(categoryId) : undefined,
       image,
     },
   });
@@ -161,8 +160,7 @@ export async function destroy(req, res) {
 
   // Rimozione della immagine allegata (image)
   if (post.image) {
-    await fs.unlink(path.join(process.cwd(),'public',post.image))
-
+    await fs.unlink(path.join(process.cwd(), "public", post.image));
   }
 
   res.sendStatus(204);
